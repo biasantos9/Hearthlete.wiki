@@ -39,5 +39,40 @@ Another type of interference is the baseline wander, which is a respiration arti
 However, this type of filter can promote both amplitude and phase distortion on the low end frequency range. To try to overcome this issue, a zero-phase delay filter can be applied [2].
 
 Therefore, a Butterworth highpass filter with zero-phase delay with a cutoff frequency of 0.5 Hz was applied to remove the baseline drift (figure 3).
+
 ![high](https://github.com/user-attachments/assets/06ed3871-ca9b-4352-9809-53e60d601c1b)
 
+## Feature detection
+
+The two key features selected for this project were presented previously, the long QT interval and the T-wave inversion. However, due to the lack of time and the dificulty on the QT interval calculation and detection, only the automatic detection of the T-wave inversion in the ECG signal was approached. The heart rate was also analysed due to its significance in assessing an athlete's condition.
+
+### 1. T-wave inversion
+In order to determine the presence of an inverted T-wave, a time window interval was estimated where there would be a high probability of locating the curve aimed to evaluate.
+
+To select a time window interval some of the following values for ECG wave intervals were taked into consideration [1]:
+
+- T wave: 160 milliseconds
+- QTc interval: 450 milliseconds for men
+- QRS : 120 milliseconds
+
+![ecgsignal](https://github.com/user-attachments/assets/c8fbd0ef-81a0-4888-9856-5df8fa60d141)
+
+
+The selected time window ranged from 200 to 400 milliseconds after the detection of an R peak. After its implementation, the second derivative of the signal segment was analyzed to determine its concavity orientation. If the second derivative was negative, it was indicative of T-inversion, otherwise the wave was considered to have its regular shape.
+
+### 2. QT interval
+Eventhough, it wasn't implemented in the system, to determine the QT interval, some aspects should be taken into consideration in future work.
+
+Qt interval represents the total time for depolarization and repolarization, starting in the begining of the QRS complex to the end of the T-wave. The QT is inversely related to the heart rate, so for lower heart rates QT increases and vice versa. Therefore, its duration should be corrected. To calculate such time interval, the Bazett's formula has been used to calculate the corrected QT (Eq.1) [1].
+
+![bazetts](https://github.com/user-attachments/assets/ad05a443-2e06-49cc-982f-784a9fe38b1b)
+
+
+The RR interval could be collected from the VitalJacket. However, it wans't possible to determine the beginning of the QRS complex or the end of the T wave accuratly.
+
+### 3. Heart rate (HR)
+Due to the context where the app is inserted and its main goal, the assessment of the heart rate was also incorporated. Applying the appropriate physical loads, allows athletes to determine the necessary recovery time. However, the long and short term effects of the training, training efficiency and athlete's condition still need other metrics, such as the ones mentioned above, to maximize training benefits [2].
+
+The athlete's resting heart rate is considered to be lower when compared to the general population. The heart rate of a young and healthy athlete may range from 30 to 40 bpm, as a result of the strengthening of the heart muscle through regular exercise, which allows to pump more blood per heartbeat. However, their heart rate may go up to 180 to 200 bpm during exercise [3].
+
+A method from the BioLab.lib library was used to determine the user's heart rate.
