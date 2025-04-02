@@ -7,13 +7,13 @@ An electrocardiogram (ECG) is a recording of the heart’s electrical activity. 
 The ECG is composed by three major components: P-wave, QRS complex (containing the Q,R and S waves), and T-wave. The P-wave is indicative of the atrial depolarization, the QRS-complex indicates atrial depolarization and the T-wave is indicative of ventricular repolarization (atrial repolarization is hidden by the QRS-complex). The P-wave has an amplitude of 0.25mW, the T-wave ranges from 0.1-0.5mV, while in the QRS-complex the amplitude of the largest wave R is 1.6mV [3].
 
 For the purpose of this project, the main ECG features considered, that are related to sudden cardiac events, were:
-Long QT interval
-T-wave inversion
-[Edit this section](https://redmine.fe.up.pt/projects/heartlete/wiki/ECG_Signal/edit?section=2)
-Long QT interval
+- Long QT interval
+- T-wave inversion
+
+h1. Long QT interval
 The Long QT interval is a key feature in the analysis of an ECG signal since it can lead to dangerous arrhythmias and sudden death. The normal values for men and women are between 350ms and 450ms, being alarming when over >500 ms [4].
 
-T-wave inversion
+h1. T-wave inversion
 T-wave inversion is a controversial feature, which can lead to different diagnoses. On one hand, it can be associated with the so-called "Athlete's Heart Syndrome" (AHS), a benign condition of structural and functional changes that the cardiac muscle undergoes due to intensive, prolonged endurance and strength training [4], or, on the other hand, it may be related to cardiomyopathy, a malignant diagnosis with a high risk of sudden cardiac death (SCD) [5].
 
 References
